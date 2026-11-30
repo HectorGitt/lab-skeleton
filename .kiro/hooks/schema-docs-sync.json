@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Sync schema docs",
+      "description": "When the lab manifest schema changes, update the README schema reference and check every lab manifest still validates.",
+      "trigger": "PostFileSave",
+      "matcher": "packages/lab-core/src/schema\\.ts$",
+      "action": {
+        "type": "agent",
+        "prompt": "packages/lab-core/src/schema.ts changed. 1) Update the 'Manifest reference' table in README.md so every field, type, default and constraint matches the Zod schema exactly. 2) Find every apps/*/src/labs/*/manifest.json and check it still passes parseManifest; fix any that no longer validate. 3) If the change is breaking, add a short entry under 'Schema changes' in README.md. Report what you changed in three bullets or fewer."
+      },
+      "enabled": true
+    }
+  ]
+}

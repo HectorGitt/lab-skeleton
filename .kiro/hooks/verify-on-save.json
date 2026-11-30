@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify on save",
+      "description": "When a TypeScript file is saved, typecheck and run the tests (including property-based tests) for the package it belongs to, then fix any failures.",
+      "trigger": "PostFileSave",
+      "matcher": "(packages/.*[^/]*\\.ts$|packages/.*[^/]*\\.tsx$|apps/.*[^/]*\\.ts$|apps/.*[^/]*\\.tsx$)",
+      "action": {
+        "type": "agent",
+        "prompt": "A TypeScript file was just saved. Work out which workspace package it belongs to (packages/lab-core, apps/calc-3d or apps/mech-dynamics). Run `pnpm --filter <package> typecheck` and `pnpm --filter <package> test --run`. If both pass, reply with one line: 'verified: <package>'. If anything fails, show the failing check, fix the root cause following the steering docs (no @ts-ignore, no weakening of property tests), and re-run until green. If a property-based test failed, add its shrunk counterexample as a named example test."
+      },
+      "enabled": true
+    }
+  ]
+}

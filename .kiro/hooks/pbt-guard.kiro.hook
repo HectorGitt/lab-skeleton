@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Property test guard",
+  "description": "When a pure math file (compute, solver, core logic) changes, make sure every exported function has a property-based test.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["apps/*/src/labs/*/compute.ts", "apps/*/src/solvers/**/*.ts", "packages/lab-core/src/*.ts"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A pure math/logic file changed. List its exported functions and check that each one is covered by a fast-check property in a *.pbt.test.ts file. For any function without coverage, write properties that state invariants (ranges, idempotence, round-trips, conservation, symmetry, finiteness) using arbitraryParams(manifest) from @lab/core/testing where a manifest applies - do not re-implement the function in the test. Run the tests and report which properties you added."
+  }
+}
